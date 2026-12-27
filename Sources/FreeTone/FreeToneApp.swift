@@ -42,8 +42,10 @@ import SwiftUI
   @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
   var body: some Scene {
-    MenuBarExtra("FreeTone", systemImage: "sun.max.fill") {
+    MenuBarExtra {
       PanelView(model: delegate.model)
+    } label: {
+      Image(nsImage: StatusIcon.image)
     }
     .menuBarExtraStyle(.window)
   }

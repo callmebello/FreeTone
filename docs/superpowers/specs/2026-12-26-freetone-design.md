@@ -7,7 +7,7 @@ Projeto open source (licença MIT), não é produto.
 ## Dentro da v1
 1. Brilho por monitor: DDC no externo, API do sistema na tela interna, escurecimento por software quando o DDC não responde.
 2. Calor por monitor: cada tela com seu "Night Shift".
-3. Cenas de um clique (Dia, Noite, Foco): guardam brilho e calor de todas as telas. Na v1, "Foco" é só um conjunto salvo.
+3. (Cenas de um clique foram removidas a pedido, para simplificar.)
 4. Mesmo padrão de cor: assistente que mostra branco e cinza nas duas telas; você escolhe a referência e ajusta a outra
    (temperatura, verde/magenta, brilho) até ficarem iguais. A correção fica salva por monitor e o calor é aplicado por cima.
 

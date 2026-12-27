@@ -9,7 +9,6 @@ struct PanelView: View {
       GlassEffectContainer(spacing: 12) {
         VStack(spacing: 12) {
           ForEach(model.displays) { DisplayCard(model: model, display: $0) }
-          ScenesBar(model: model)
         }
       }
       Text("night.shift.note")

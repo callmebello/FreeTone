@@ -18,8 +18,6 @@ import CoreGraphics
     reload()
   }
 
-  public var scenes: [LightScene] { store.scenes }
-
   public func settings(_ key: String) -> DisplaySettings { values[key] ?? store.settings(for: key) }
 
   /// Relê os monitores e reaplica tudo (início, despertar, reconexão).
@@ -49,18 +47,6 @@ import CoreGraphics
     values[key] = s
     store.set(s, for: key)
     apply(d)
-  }
-
-  public func applyScene(_ id: String) {
-    store.apply(sceneID: id, keys: displays.map(\.key))
-    for d in displays {
-      values[d.key] = store.settings(for: d.key)
-      apply(d)
-    }
-  }
-
-  public func captureScene(_ id: String) {
-    store.capture(sceneID: id, keys: displays.map(\.key))
   }
 
   public func beginMatch() {

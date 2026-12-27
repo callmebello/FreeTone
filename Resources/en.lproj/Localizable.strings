@@ -3,11 +3,6 @@
 "quit" = "Quit";
 "cancel" = "Cancel";
 "save" = "Save";
-"scene.day" = "Day";
-"scene.night" = "Night";
-"scene.focus" = "Focus";
-"scene.save" = "Save current settings to this scene";
-"scene.help" = "Click to apply; right-click to save";
 "night.shift.note" = "macOS Night Shift, if on, stacks with this warmth.";
 "match.button" = "Match colors…";
 "match.title" = "Match colors";

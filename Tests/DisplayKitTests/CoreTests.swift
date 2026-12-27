@@ -29,22 +29,6 @@ final class StoreTests: XCTestCase {
     Store(defaults: defaults).set(DisplaySettings(brightness: 0.5, warmth: 0.2), for: "a")
     XCTAssertEqual(Store(defaults: defaults).settings(for: "a").brightness, 0.5)
   }
-  func testSceneKeepsCorrection() {
-    let store = Store(defaults: defaults)
-    let c = Correction(temperature: 0.4, tint: 0, level: 0.9)
-    store.set(DisplaySettings(correction: c), for: "a")
-    store.apply(sceneID: "night", keys: ["a"])
-    XCTAssertEqual(store.settings(for: "a").correction, c)
-    XCTAssertEqual(store.settings(for: "a").warmth, 0.7)
-  }
-  func testCaptureOverridesDefault() {
-    let store = Store(defaults: defaults)
-    store.set(DisplaySettings(brightness: 0.42, warmth: 0.1), for: "a")
-    store.capture(sceneID: "day", keys: ["a"])
-    store.set(DisplaySettings(), for: "a")
-    store.apply(sceneID: "day", keys: ["a"])
-    XCTAssertEqual(store.settings(for: "a").brightness, 0.42)
-  }
   func testCorruptDataFallsBack() {
     defaults.set(Data("x".utf8), forKey: "settings")
     XCTAssertEqual(Store(defaults: defaults).settings(for: "a"), DisplaySettings())
@@ -90,15 +74,6 @@ final class FakeHardware: DisplayHardware {
     hw.written = [:]
     m.reload()
     XCTAssertEqual(hw.written[2]!.b.last!, 0.45, accuracy: 0.001)
-  }
-  func testCaptureUsesCurrentBuiltinBrightness() {
-    let (m, hw) = make()
-    hw.builtin = 0.4
-    m.refreshBuiltin()
-    m.captureScene("day")
-    hw.builtin = 1
-    m.applyScene("day")
-    XCTAssertEqual(hw.builtin, 0.4)
   }
   func testShutdownRestores() {
     let (m, hw) = make()

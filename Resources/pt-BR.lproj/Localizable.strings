@@ -3,11 +3,6 @@
 "quit" = "Sair";
 "cancel" = "Cancelar";
 "save" = "Salvar";
-"scene.day" = "Dia";
-"scene.night" = "Noite";
-"scene.focus" = "Foco";
-"scene.save" = "Salvar ajustes atuais nesta cena";
-"scene.help" = "Clique para aplicar; clique direito para salvar";
 "night.shift.note" = "O Night Shift do macOS, se ligado, soma com o calor daqui.";
 "match.button" = "Igualar cores…";
 "match.title" = "Igualar cores";

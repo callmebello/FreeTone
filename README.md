@@ -7,7 +7,6 @@ Brilho, calor e o mesmo tom em todos os seus monitores. Um app de barra de menu 
 ## O que faz
 - **Brilho por monitor.** Usa o controle do sistema na tela interna, DDC no externo e, se o monitor não responder, escurece por software.
 - **Calor por monitor.** Um "Night Shift" separado para cada tela.
-- **Cenas.** Dia, Noite e Foco em um clique. Clique direito salva os ajustes atuais na cena.
 - **Igualar cores.** Mostra branco e cinza nas duas telas para você aproximar uma da outra.
 
 ## Requisitos
