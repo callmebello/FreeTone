@@ -9,6 +9,10 @@ import SwiftUI
 
   func applicationDidFinishLaunching(_: Notification) {
     NSApp.setActivationPolicy(.accessory)
+    Timer.scheduledTimer(withTimeInterval: 20, repeats: true) { [model] _ in
+      MainActor.assumeIsolated { model.tick() }
+    }
+    if CommandLine.arguments.contains("--settings") { SettingsController.shared.show(model: model) }
     NotificationCenter.default.addObserver(self, selector: #selector(scheduleReload), name: NSApplication.didChangeScreenParametersNotification, object: nil)
     NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(scheduleReload), name: NSWorkspace.didWakeNotification, object: nil)
     // Abre o painel numa janela comum, para desenvolvimento e capturas de tela.

@@ -17,8 +17,7 @@ struct PanelView: View {
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
       HStack {
-        Button("match.button") { MatchController.shared.start(model: model) }
-          .disabled(model.displays.count < 2)
+        Button("settings.button") { SettingsController.shared.show(model: model) }
         Spacer()
         Button("quit") { NSApp.terminate(nil) }
       }

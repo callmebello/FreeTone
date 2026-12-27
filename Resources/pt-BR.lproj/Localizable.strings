@@ -12,3 +12,12 @@
 "match.tint" = "Verde ↔ magenta";
 "match.swap" = "Trocar referência";
 "match.reset" = "Zerar";
+"settings.button" = "Ajustes…";
+"settings.title" = "Ajustes do FreeTone";
+"schedule.section" = "Horário";
+"schedule.enabled" = "Ativar modo noturno por horário";
+"schedule.start" = "Começa";
+"schedule.end" = "Termina";
+"schedule.dim" = "Escurecer";
+"schedule.note" = "No horário, todas as telas ficam pelo menos com este calor.";
+"colors.section" = "Cores";

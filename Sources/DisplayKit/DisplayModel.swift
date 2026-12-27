@@ -5,6 +5,9 @@ import CoreGraphics
   @Published public private(set) var displays: [DisplayInfo] = []
   @Published public private(set) var values: [String: DisplaySettings] = [:]
   @Published public private(set) var isMatching = false
+  @Published public private(set) var schedule = Schedule()
+  private let minuteOfDay: () -> Int
+  private var scheduleActive = false
 
   private let hardware: DisplayHardware
   private let store: Store
@@ -12,7 +15,10 @@ import CoreGraphics
   private var ddc: Set<CGDirectDisplayID> = []
   private var beforeMatch: [String: Correction] = [:]
 
-  public init(hardware: DisplayHardware, store: Store) {
+  public init(hardware: DisplayHardware, store: Store, minuteOfDay: @escaping () -> Int = Schedule.currentMinute) {
+    self.minuteOfDay = minuteOfDay
+    schedule = store.schedule
+    scheduleActive = store.schedule.isActive(minute: minuteOfDay())
     self.hardware = hardware
     self.store = store
     reload()
@@ -22,6 +28,7 @@ import CoreGraphics
 
   /// Relê os monitores e reaplica tudo (início, despertar, reconexão).
   public func reload() {
+    scheduleActive = schedule.isActive(minute: minuteOfDay())
     hardware.restoreAll()
     displays = hardware.list()
     bases = Dictionary(uniqueKeysWithValues: displays.map { ($0.id, hardware.baseTable($0.id)) })
@@ -47,6 +54,21 @@ import CoreGraphics
     values[key] = s
     store.set(s, for: key)
     apply(d)
+  }
+
+  public func setSchedule(_ value: Schedule) {
+    schedule = value
+    store.schedule = value
+    scheduleActive = value.isActive(minute: minuteOfDay())
+    displays.forEach { apply($0, setBrightness: false) }
+  }
+
+  /// Chamado periodicamente para entrar e sair da janela agendada.
+  public func tick() {
+    let active = schedule.isActive(minute: minuteOfDay())
+    guard active != scheduleActive else { return }
+    scheduleActive = active
+    displays.forEach { apply($0, setBrightness: false) }
   }
 
   public func beginMatch() {
@@ -87,6 +109,12 @@ import CoreGraphics
       software = 1
     }
     guard let base = bases[d.id] else { return }
-    hardware.write(base.applying(gains(warmth: isMatching ? 0 : s.warmth, correction: s.correction, softwareBrightness: software)), to: d.id)
+    let scheduled = scheduleActive && !isMatching
+    var k = gains(warmth: isMatching ? 0 : max(s.warmth, scheduled ? schedule.warmth : 0), correction: s.correction, softwareBrightness: software)
+    if scheduled {
+      let level = 1 - min(max(schedule.dim, 0), 0.5)
+      k = Gains(r: k.r * level, g: k.g * level, b: k.b * level)
+    }
+    hardware.write(base.applying(k), to: d.id)
   }
 }

@@ -15,6 +15,11 @@ public final class Store {
   private let defaults: UserDefaults
   private var all: [String: DisplaySettings]
 
+  public var schedule: Schedule {
+    get { defaults.data(forKey: "schedule").flatMap { try? JSONDecoder().decode(Schedule.self, from: $0) } ?? Schedule() }
+    set { defaults.set(try? JSONEncoder().encode(newValue), forKey: "schedule") }
+  }
+
   public init(defaults: UserDefaults = .standard) {
     self.defaults = defaults
     func load<T: Decodable>(_ key: String) -> T? {

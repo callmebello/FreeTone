@@ -92,3 +92,41 @@ final class FakeHardware: DisplayHardware {
     XCTAssertEqual(hw.written[2]!.b.last!, 0.45, accuracy: 0.001)
   }
 }
+
+final class ScheduleTests: XCTestCase {
+  let s = Schedule(enabled: true, start: 19 * 60, end: 7 * 60, warmth: 0.6, dim: 0.2)
+  func testCrossesMidnight() {
+    XCTAssertTrue(s.isActive(minute: 19 * 60))
+    XCTAssertTrue(s.isActive(minute: 2 * 60))
+    XCTAssertFalse(s.isActive(minute: 7 * 60))
+    XCTAssertFalse(s.isActive(minute: 12 * 60))
+  }
+  func testSameDayAndDisabled() {
+    var d = Schedule(enabled: true, start: 60, end: 120)
+    XCTAssertTrue(d.isActive(minute: 90))
+    XCTAssertFalse(d.isActive(minute: 120))
+    d.enabled = false
+    XCTAssertFalse(d.isActive(minute: 90))
+  }
+}
+
+@MainActor final class ScheduleModelTests: XCTestCase {
+  func testAppliesInsideWindowAndRevertsAfter() {
+    let d = UserDefaults(suiteName: "freetone.schedule")!
+    d.removePersistentDomain(forName: "freetone.schedule")
+    let hw = FakeHardware()
+    var minute = 12 * 60
+    let m = DisplayModel(hardware: hw, store: Store(defaults: d), minuteOfDay: { minute })
+    m.setSchedule(Schedule(enabled: true, start: 19 * 60, end: 7 * 60, warmth: 1, dim: 0.5))
+    XCTAssertEqual(hw.written[2]!.b.last!, 1, accuracy: 0.001)
+    minute = 20 * 60
+    m.tick()
+    XCTAssertEqual(hw.written[2]!.r.last!, 0.5, accuracy: 0.001)
+    XCTAssertEqual(hw.written[2]!.b.last!, 0.225, accuracy: 0.001)
+    XCTAssertEqual(m.settings("ext").warmth, 0)
+    minute = 8 * 60
+    m.tick()
+    XCTAssertEqual(hw.written[2]!.b.last!, 1, accuracy: 0.001)
+    XCTAssertEqual(Store(defaults: d).schedule.start, 19 * 60)
+  }
+}

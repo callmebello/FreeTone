@@ -7,7 +7,8 @@ Brilho, calor e o mesmo tom em todos os seus monitores. Um app de barra de menu 
 ## O que faz
 - **Brilho por monitor.** Usa o controle do sistema na tela interna, DDC no externo e, se o monitor não responder, escurece por software.
 - **Calor por monitor.** Um "Night Shift" separado para cada tela.
-- **Igualar cores.** Mostra branco e cinza nas duas telas para você aproximar uma da outra.
+- **Horário.** Liga um modo noturno (calor e escurecimento) entre dois horários.
+- **Igualar cores.** Mostra branco e cinza nas duas telas para você aproximar uma da outra. Fica em Ajustes.
 
 ## Requisitos
 macOS 26 ou mais novo, Apple Silicon.

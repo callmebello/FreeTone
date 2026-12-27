@@ -12,3 +12,12 @@
 "match.tint" = "Green ↔ magenta";
 "match.swap" = "Swap reference";
 "match.reset" = "Reset";
+"settings.button" = "Settings…";
+"settings.title" = "FreeTone Settings";
+"schedule.section" = "Schedule";
+"schedule.enabled" = "Enable night mode on a schedule";
+"schedule.start" = "Starts";
+"schedule.end" = "Ends";
+"schedule.dim" = "Dim";
+"schedule.note" = "During this window every screen is at least this warm.";
+"colors.section" = "Colors";
