@@ -15,8 +15,8 @@ macOS 26 ou mais novo, Apple Silicon.
 
 ## Compilar
 ```bash
-git clone <url-do-repositorio> freetone
-cd freetone
+git clone https://github.com/callmebello/FreeTone.git
+cd FreeTone
 Scripts/build-app.sh
 open dist/FreeTone.app
 ```
