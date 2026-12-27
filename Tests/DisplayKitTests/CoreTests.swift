@@ -91,6 +91,15 @@ final class FakeHardware: DisplayHardware {
     m.reload()
     XCTAssertEqual(hw.written[2]!.b.last!, 0.45, accuracy: 0.001)
   }
+  func testCaptureUsesCurrentBuiltinBrightness() {
+    let (m, hw) = make()
+    hw.builtin = 0.4
+    m.refreshBuiltin()
+    m.captureScene("day")
+    hw.builtin = 1
+    m.applyScene("day")
+    XCTAssertEqual(hw.builtin, 0.4)
+  }
   func testShutdownRestores() {
     let (m, hw) = make()
     let before = hw.restores

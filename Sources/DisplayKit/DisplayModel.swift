@@ -78,6 +78,16 @@ import CoreGraphics
     displays.forEach { apply($0) }
   }
 
+  public func refreshBuiltin() {
+    for d in displays where d.isBuiltin {
+      guard let v = hardware.builtinBrightness(d.id) else { continue }
+      var s = settings(d.key)
+      s.brightness = v
+      values[d.key] = s
+      store.set(s, for: d.key)
+    }
+  }
+
   public func shutdown() { hardware.restoreAll() }
 
   private func apply(_ d: DisplayInfo, setBrightness: Bool = true) {

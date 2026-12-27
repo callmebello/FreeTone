@@ -14,6 +14,7 @@ let package = Package(
   targets: [
     .target(name: "CDisplayPrivate"),
     .target(name: "DisplayKit", dependencies: ["CDisplayPrivate"], linkerSettings: privateFrameworks),
+    .executableTarget(name: "FreeTone", dependencies: ["DisplayKit"], linkerSettings: privateFrameworks),
     .executableTarget(name: "freetone-probe", dependencies: ["DisplayKit"]),
     .testTarget(name: "DisplayKitTests", dependencies: ["DisplayKit"]),
   ],
