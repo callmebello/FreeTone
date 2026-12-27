@@ -1,6 +1,6 @@
-# FreeTone
+# Free Tone
 
-<img src="Resources/AppIcon.png" width="128" alt="Ícone do FreeTone">
+<img src="Resources/AppIcon.png" width="128" alt="Ícone do Free Tone">
 
 Brilho, calor e o mesmo tom em todos os seus monitores. Um app de barra de menu para macOS, em liquid glass, grátis e open source.
 
@@ -20,7 +20,7 @@ macOS 26 ou mais novo, Apple Silicon.
 git clone https://github.com/callmebello/FreeTone.git
 cd FreeTone
 Scripts/build-app.sh
-open dist/FreeTone.app
+open "dist/Free Tone.app"
 ```
 Precisa do Xcode 26. Testes: `swift test`.
 

@@ -18,7 +18,7 @@ import SwiftUI
     // Abre o painel numa janela comum, para desenvolvimento e capturas de tela.
     if CommandLine.arguments.contains("--window") {
       let window = NSWindow(contentViewController: NSHostingController(rootView: PanelView(model: model)))
-      window.title = "FreeTone"
+      window.title = "Free Tone"
       window.center()
       window.makeKeyAndOrderFront(nil)
       NSApp.activate()

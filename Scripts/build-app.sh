@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 swift build -c release --product FreeTone
-app=dist/FreeTone.app
+app="dist/Free Tone.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$(swift build -c release --show-bin-path)/FreeTone" "$app/Contents/MacOS/"
@@ -21,7 +21,8 @@ cat > "$app/Contents/Info.plist" <<PLIST
 <plist version="1.0"><dict>
   <key>CFBundleExecutable</key><string>FreeTone</string>
   <key>CFBundleIdentifier</key><string>io.github.freetone.app</string>
-  <key>CFBundleName</key><string>FreeTone</string>
+  <key>CFBundleName</key><string>Free Tone</string>
+  <key>CFBundleDisplayName</key><string>Free Tone</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>0.1.0</string>
