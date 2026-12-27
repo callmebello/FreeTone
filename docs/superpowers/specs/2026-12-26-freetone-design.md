@@ -1,4 +1,4 @@
-# Vidro (nome provisório) — desenho da v1
+# FreeTone — desenho da v1
 
 ## Intenção
 App de barra de menu para controlar brilho e cor de cada monitor separadamente, com visual liquid glass.
