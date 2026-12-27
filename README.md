@@ -1,5 +1,7 @@
 # FreeTone
 
+<img src="Resources/AppIcon.png" width="128" alt="Ícone do FreeTone">
+
 Brilho, calor e o mesmo tom em todos os seus monitores. Um app de barra de menu para macOS, em liquid glass, grátis e open source.
 
 *English: per-display brightness, warmth and color matching for macOS, in a Liquid Glass menu bar app.*
